@@ -1,0 +1,867 @@
+<title>MADDY | AI CONTROL SYSTEM</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/calculator.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body><div class="background-effects">
+    <div class="grid-overlay"></div>
+    <div class="pink-glow glow-one"></div>
+    <div class="pink-glow glow-two"></div>
+    <div class="scan-line"></div>
+</div><div class="app">
+    <!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <span>M</span>
+        </div>
+
+        <div class="brand-text">
+            <h1>MADDY</h1>
+            <span>ARTIFICIAL INTELLIGENCE</span>
+        </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="menu-label">MAIN SYSTEM</div>
+
+    <nav class="navigation">
+
+        <a href="#dashboard" class="nav-link active">
+            <span class="nav-icon">◈</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="#assistant" class="nav-link">
+            <span class="nav-icon">✧</span>
+            <span>AI Assistant</span>
+        </a>
+
+        <a href="#robot" class="nav-link">
+            <span class="nav-icon">⬡</span>
+            <span>Robot Control</span>
+        </a>
+
+        <div class="menu-label">SMART TOOLS</div>
+
+        <a href="#calculator" class="nav-link">
+            <span class="nav-icon">⌗</span>
+            <span>Calculator</span>
+        </a>
+
+        <a href="#wifi" class="nav-link">
+            <span class="nav-icon">⌁</span>
+            <span>Wi-Fi Manager</span>
+        </a>
+
+        <a href="#memory" class="nav-link">
+            <span class="nav-icon">◉</span>
+            <span>Memory Center</span>
+        </a>
+
+        <div class="menu-label">CONFIGURATION</div>
+
+        <a href="#settings" class="nav-link">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="mini-status">
+            <span class="status-dot"></span>
+            <div>
+                <strong>SYSTEM ACTIVE</strong>
+                <small>MADDY CORE READY</small>
+            </div>
+        </div>
+
+        <div class="sidebar-version">
+            MADDY SYSTEM <span>V1.1.0</span>
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+            <div class="system-indicator"></div>
+
+            <div>
+                <span class="topbar-title">MADDY CONTROL CENTER</span>
+                <small>ADVANCED AI INTERFACE</small>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="connection-badge" id="connection-badge">
+                <span class="status-dot"></span>
+                <span>CONNECTING...</span>
+            </div>
+
+            <div class="system-clock" id="system-status">
+                SYSTEM INITIALIZING
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="page-section">
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    NEXT GENERATION INTELLIGENCE
+                </div>
+
+                <h2>
+                    YOUR AI.<br>
+                    YOUR <span>WORLD.</span>
+                </h2>
+
+                <p>
+                    Meet MADDY — Your intelligent personal assistant.
+                    Built to understand, learn and evolve with you.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#assistant" class="primary-button">
+                        <span>✧</span> OPEN AI ASSISTANT
+                    </a>
+
+                    <a href="#robot" class="secondary-button">
+                        ROBOT CONTROL
+                    </a>
+                </div>
+
+                <div class="hero-bottom-text">
+                    <span class="status-dot"></span>
+                    MADDY INTELLIGENCE SYSTEM
+                </div>
+
+            </div>
+
+
+            <!-- ANIMATED MADDY CORE -->
+
+            <div class="hero-visual">
+
+                <div class="core-container">
+
+                    <div class="core-orbit orbit-one"></div>
+                    <div class="core-orbit orbit-two"></div>
+                    <div class="core-orbit orbit-three"></div>
+
+                    <div class="core-particles">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="robot-orb">
+
+                        <div class="orb-ring ring-one"></div>
+                        <div class="orb-ring ring-two"></div>
+                        <div class="orb-ring ring-three"></div>
+
+                        <div class="robot-face">
+
+                            <div class="eyes">
+                                <span class="eye"></span>
+                                <span class="eye"></span>
+                            </div>
+
+                            <div class="mouth"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="core-label">
+                        <span class="core-label-dot"></span>
+                        MADDY AI CORE
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STAT CARDS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">◈</span>
+                    <span class="stat-tag">SYSTEM</span>
+                </div>
+
+                <div class="stat-number" id="backend-status">
+                    CHECKING
+                </div>
+
+                <div class="stat-description">
+                    BACKEND CONNECTION
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">✧</span>
+                    <span class="stat-tag">AI CORE</span>
+                </div>
+
+                <div class="stat-number">
+                    ACTIVE
+                </div>
+
+                <div class="stat-description">
+                    INTELLIGENCE ENGINE
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">◉</span>
+                    <span class="stat-tag">MEMORY</span>
+                </div>
+
+                <div class="stat-number" id="memory-count">
+                    0
+                </div>
+
+                <div class="stat-description">
+                    SAVED MEMORIES
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">⌁</span>
+                    <span class="stat-tag">MODE</span>
+                </div>
+
+                <div class="stat-number">
+                    OFFLINE
+                </div>
+
+                <div class="stat-description">
+                    CURRENT AI MODE
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <div class="content-grid">
+
+            <div class="panel welcome-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-kicker">INTELLIGENCE CENTER</span>
+                        <h3>Welcome to MADDY</h3>
+                    </div>
+
+                    <span class="panel-symbol">✧</span>
+                </div>
+
+                <p>
+                    Your personal AI system is ready.
+                    Start a conversation, explore your robot
+                    interface or manage your saved memories.
+                </p>
+
+                <a href="#assistant" class="text-link">
+                    START CONVERSATION →
+                </a>
+
+            </div>
+
+
+            <div class="panel quick-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-kicker">QUICK ACCESS</span>
+                        <h3>Smart Modules</h3>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="#assistant" class="quick-action">
+                        <span>✧</span>
+                        <div>
+                            <strong>AI Chat</strong>
+                            <small>Talk with MADDY</small>
+                        </div>
+                    </a>
+
+                    <a href="#calculator" class="quick-action">
+                        <span>⌗</span>
+                        <div>
+                            <strong>Calculator</strong>
+                            <small>Smart calculations</small>
+                        </div>
+                    </a>
+
+                    <a href="#memory" class="quick-action">
+                        <span>◉</span>
+                        <div>
+                            <strong>Memory</strong>
+                            <small>Manage knowledge</small>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI ASSISTANT -->
+
+    <section id="assistant" class="page-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="panel-kicker">NEURAL INTERFACE</span>
+                <h2>AI <span>ASSISTANT</span></h2>
+                <p>Communicate with your intelligent assistant.</p>
+            </div>
+
+            <div class="section-status">
+                <span class="status-dot"></span>
+                MADDY READY
+            </div>
+        </div>
+
+
+        <div class="assistant-layout">
+
+            <div class="panel chat-panel">
+
+                <div class="chat-header">
+
+                    <div class="chat-avatar">
+                        M
+                    </div>
+
+                    <div class="chat-header-info">
+                        <strong>MADDY</strong>
+                        <small>
+                            <span class="status-dot"></span>
+                            AI ASSISTANT
+                        </small>
+                    </div>
+
+                    <button type="button" id="clear-history" class="clear-button">
+                        CLEAR HISTORY
+                    </button>
+
+                </div>
+
+
+                <div class="chat-messages" id="chat-messages">
+
+                    <div class="empty-state">
+                        <div class="empty-state-icon">✧</div>
+                        <h3>MADDY IS READY</h3>
+                        <p>Start your conversation here.</p>
+                    </div>
+
+                </div>
+
+
+                <form class="chat-form" id="chat-form">
+
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="Message MADDY..."
+                        autocomplete="off"
+                        maxlength="3000"
+                        required
+                    >
+
+                    <button type="submit" id="send-button">
+                        SEND <span>➤</span>
+                    </button>
+
+                </form>
+
+
+                <div class="chat-footer">
+                    <span id="chat-status">READY TO COMMUNICATE</span>
+                    <span>POWERED BY MADDY CORE</span>
+                </div>
+
+            </div>
+
+
+            <div class="panel assistant-info">
+
+                <span class="panel-kicker">AI INFORMATION</span>
+                <h3>Intelligence Core</h3>
+
+                <div class="mini-core">
+                    <div class="mini-core-inner">M</div>
+                </div>
+
+                <div class="info-row">
+                    <span>Assistant</span>
+                    <strong>MADDY</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Architecture</span>
+                    <strong>HYBRID READY</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Language</span>
+                    <strong>MULTILINGUAL</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Backend</span>
+                    <strong>LOCAL API</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROBOT CONTROL -->
+
+    <section id="robot" class="page-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="panel-kicker">HARDWARE INTERFACE</span>
+                <h2>ROBOT <span>CONTROL</span></h2>
+                <p>ESP32 robot control center.</p>
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <div class="panel robot-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-kicker">ROBOT STATUS</span>
+                        <h3>MADDY ROBOT</h3>
+                    </div>
+
+                    <span class="panel-symbol">⬡</span>
+                </div>
+
+                <div class="robot-placeholder">
+                    <div class="robot-orb">
+                        <div class="orb-ring"></div>
+
+                        <div class="robot-face">
+                            <div class="eyes">
+                                <span class="eye"></span>
+                                <span class="eye"></span>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+
+                    <h3>ROBOT INTERFACE</h3>
+                    <p>ESP32 connection interface will be integrated here.</p>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <span class="panel-kicker">HARDWARE DETAILS</span>
+                <h3>System Components</h3>
+
+                <div class="info-row">
+                    <span>Controller</span>
+                    <strong>ESP32</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Display</span>
+                    <strong>TFT / OLED</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Microphone</span>
+                    <strong>INMP441</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Connection</span>
+                    <strong>NOT CONNECTED</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALCULATOR -->
+
+    <!-- SCIENTIFIC CALCULATOR -->
+
+<section id="calculator" class="page-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="panel-kicker">SMART MATHEMATICS ENGINE</span>
+            <h2>SCIENTIFIC <span>CALCULATOR</span></h2>
+            <p>Advanced offline mathematical calculations.</p>
+        </div>
+
+        <div class="section-status">
+            <span class="status-dot"></span>
+            CALCULATOR READY
+        </div>
+    </div>
+
+    <div class="calculator-layout">
+
+        <div class="panel calculator-panel">
+
+            <div class="calculator-topbar">
+                <div>
+                    <span class="panel-kicker">MADDY MATH ENGINE</span>
+                    <h3>SCIENTIFIC MODE</h3>
+                </div>
+
+                <div class="calculator-mode">
+                    <button type="button" id="angle-mode" class="active">
+                        DEG
+                    </button>
+                    <button type="button" id="rad-mode">
+                        RAD
+                    </button>
+                </div>
+            </div>
+
+            <!-- DISPLAY -->
+
+            <div class="calculator-display">
+
+                <div id="calculator-history-display" class="calculator-expression">
+                    MADDY SCIENTIFIC
+                </div>
+
+                <input
+                    type="text"
+                    id="calculator-display"
+                    value="0"
+                    readonly
+                    aria-label="Calculator display"
+                >
+
+                <div id="calculator-status" class="calculator-status">
+                    READY
+                </div>
+
+            </div>
+
+            <!-- SCIENTIFIC BUTTONS -->
+
+            <div class="calculator-buttons">
+
+                <button type="button" class="calc-btn function" data-action="sin">sin</button>
+                <button type="button" class="calc-btn function" data-action="cos">cos</button>
+                <button type="button" class="calc-btn function" data-action="tan">tan</button>
+                <button type="button" class="calc-btn function" data-action="log">log</button>
+                <button type="button" class="calc-btn function" data-action="ln">ln</button>
+
+                <button type="button" class="calc-btn function" data-action="sqrt">√</button>
+                <button type="button" class="calc-btn function" data-action="square">x²</button>
+                <button type="button" class="calc-btn function" data-action="power">xʸ</button>
+                <button type="button" class="calc-btn function" data-action="pi">π</button>
+                <button type="button" class="calc-btn function" data-action="e">e</button>
+
+                <button type="button" class="calc-btn function" data-action="open">(</button>
+                <button type="button" class="calc-btn function" data-action="close">)</button>
+                <button type="button" class="calc-btn function" data-action="factorial">n!</button>
+                <button type="button" class="calc-btn function" data-action="percent">%</button>
+                <button type="button" class="calc-btn danger" data-action="clear">AC</button>
+
+                <button type="button" class="calc-btn number" data-value="7">7</button>
+                <button type="button" class="calc-btn number" data-value="8">8</button>
+                <button type="button" class="calc-btn number" data-value="9">9</button>
+                <button type="button" class="calc-btn operator" data-value="/">÷</button>
+                <button type="button" class="calc-btn danger" data-action="delete">DEL</button>
+
+                <button type="button" class="calc-btn number" data-value="4">4</button>
+                <button type="button" class="calc-btn number" data-value="5">5</button>
+                <button type="button" class="calc-btn number" data-value="6">6</button>
+                <button type="button" class="calc-btn operator" data-value="*">×</button>
+                <button type="button" class="calc-btn operator" data-value="-">−</button>
+
+                <button type="button" class="calc-btn number" data-value="1">1</button>
+                <button type="button" class="calc-btn number" data-value="2">2</button>
+                <button type="button" class="calc-btn number" data-value="3">3</button>
+                <button type="button" class="calc-btn operator" data-value="+">+</button>
+                <button type="button" class="calc-btn operator" data-value=".">.</button>
+
+                <button type="button" class="calc-btn number" data-value="0">0</button>
+                <button type="button" class="calc-btn number" data-value="00">00</button>
+                <button type="button" class="calc-btn number" data-value="Ans">Ans</button>
+                <button type="button" class="calc-btn danger" data-action="sign">±</button>
+                <button type="button" class="calc-btn equals" data-action="calculate">=</button>
+
+            </div>
+
+        </div>
+
+        <!-- HISTORY PANEL -->
+
+        <div class="panel calculator-history-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-kicker">CALCULATION RECORDS</span>
+                    <h3>HISTORY</h3>
+                </div>
+
+                <button
+                    type="button"
+                    id="clear-calculator-history"
+                    class="clear-button"
+                >
+                    CLEAR
+                </button>
+            </div>
+
+            <div id="calculator-history-list" class="calculator-history-list">
+
+                <div class="empty-state">
+                    <div class="empty-state-icon">⌗</div>
+                    <h3>NO HISTORY</h3>
+                    <p>Your calculations will appear here.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- WIFI MANAGER -->
+
+    <section id="wifi" class="page-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="panel-kicker">NETWORK MANAGEMENT</span>
+                <h2>WI-FI <span>MANAGER</span></h2>
+                <p>Manage MADDY network configuration.</p>
+            </div>
+        </div>
+
+        <div class="panel wifi-panel">
+
+            <div class="wifi-icon">⌁</div>
+
+            <h3>NETWORK CONTROL CENTER</h3>
+
+            <p>
+                Wi-Fi configuration and ESP32 network
+                connection interface will be added here.
+            </p>
+
+            <div class="network-status">
+                <span class="status-dot"></span>
+                NETWORK MODULE NOT CONNECTED
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEMORY CENTER -->
+
+    <section id="memory" class="page-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="panel-kicker">KNOWLEDGE MANAGEMENT</span>
+                <h2>MEMORY <span>CENTER</span></h2>
+                <p>Manage the information saved by MADDY.</p>
+            </div>
+        </div>
+
+
+        <div class="memory-summary">
+
+            <div class="panel memory-stat">
+                <span class="panel-kicker">TOTAL MEMORIES</span>
+                <h2 id="memory-total">0</h2>
+                <p>Saved knowledge records</p>
+            </div>
+
+            <div class="panel memory-stat">
+                <span class="panel-kicker">MEMORY ENGINE</span>
+                <h2>ACTIVE</h2>
+                <p>Memory management interface</p>
+            </div>
+
+        </div>
+
+
+        <div class="panel memory-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <span class="panel-kicker">SAVED KNOWLEDGE</span>
+                    <h3>MADDY MEMORY DATABASE</h3>
+                </div>
+
+                <button type="button" id="refresh-memory" class="secondary-button">
+                    ↻ REFRESH
+                </button>
+
+            </div>
+
+            <div class="memory-list" id="memory-list">
+
+                <div class="empty-state">
+                    <div class="empty-state-icon">◉</div>
+                    <h3>NO MEMORY DATA</h3>
+                    <p>Saved memories will appear here.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section id="settings" class="page-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="panel-kicker">SYSTEM CONFIGURATION</span>
+                <h2>SYSTEM <span>SETTINGS</span></h2>
+                <p>MADDY system information.</p>
+            </div>
+        </div>
+
+        <div class="panel settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-kicker">SYSTEM INFORMATION</span>
+                    <h3>Configuration Overview</h3>
+                </div>
+            </div>
+
+            <div class="info-row">
+                <span>System Name</span>
+                <strong>MADDY</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Version</span>
+                <strong>1.1.0</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Backend URL</span>
+                <strong>127.0.0.1:8000</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Interface</span>
+                <strong>NEON PINK</strong>
+            </div>
+
+            <div class="info-row">
+                <span>System Type</span>
+                <strong>LOCAL AI PROTOTYPE</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="main-footer">
+        <div>
+            <span class="footer-logo">MADDY</span>
+            <span>INTELLIGENCE REDEFINED.</span>
+        </div>
+
+        <span>PERSONAL AI CONTROL SYSTEM © 2026</span>
+    </footer>
+
+</main></div>
+<!-- MADDY CALCULATOR MODULES -->
+<script src="js/modules/scientific_calculator.js"></script>
+<script src="js/modules/calculator_history.js"></script>
+
+<!-- MAIN APPLICATION -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
