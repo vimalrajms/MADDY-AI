@@ -2266,3 +2266,534 @@ input:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+/* =========================================================
+   MADDY — ULTIMATE CYBERPUNK ENHANCEMENT
+   PREMIUM NEON UI + RESPONSIVE REFINEMENT
+========================================================= */
+
+/* GLOBAL IMPROVEMENTS */
+
+html {
+    width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app,
+.main,
+.page-section,
+.panel {
+    min-width: 0;
+}
+
+
+/* PREMIUM PANEL EFFECT */
+
+.panel,
+.stat-card,
+.calculator-panel,
+.calculator-history-panel {
+    position: relative;
+    isolation: isolate;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 8, 17, 0.96),
+            rgba(5, 5, 5, 0.98)
+        );
+
+    backdrop-filter: blur(12px);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.panel:hover,
+.calculator-panel:hover,
+.calculator-history-panel:hover {
+    border-color: rgba(255, 20, 147, 0.65);
+
+    box-shadow:
+        0 0 12px rgba(255, 20, 147, 0.12),
+        inset 0 0 15px rgba(255, 20, 147, 0.025);
+}
+
+
+/* PREMIUM SECTION HEADING */
+
+.section-heading h2 {
+    position: relative;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px rgba(255, 20, 147, 0.2);
+}
+
+.section-heading h2 span {
+    text-shadow:
+        0 0 8px var(--pink),
+        0 0 20px rgba(255, 20, 147, 0.5);
+}
+
+
+/* HERO ENHANCEMENT */
+
+.hero {
+    border-color: rgba(255, 20, 147, 0.55);
+
+    box-shadow:
+        0 0 20px rgba(255, 20, 147, 0.08),
+        inset 0 0 35px rgba(255, 20, 147, 0.025);
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 30%,
+            rgba(255, 20, 147, 0.045) 50%,
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+.hero h2 span {
+    text-shadow:
+        0 0 10px var(--pink),
+        0 0 25px rgba(255, 20, 147, 0.5);
+}
+
+
+/* NEON BUTTON ENHANCEMENT */
+
+.primary-button,
+.secondary-button,
+.chat-form button {
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.25s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 12px var(--pink),
+        0 0 30px rgba(255, 20, 147, 0.4);
+}
+
+.secondary-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 12px var(--green),
+        0 0 25px rgba(57, 255, 20, 0.25);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* NAVIGATION ENHANCEMENT */
+
+.nav-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link.active {
+    box-shadow:
+        0 0 10px rgba(255, 20, 147, 0.3),
+        inset 3px 0 0 var(--pink);
+}
+
+.nav-link.active .nav-icon {
+    text-shadow: 0 0 10px var(--pink);
+}
+
+
+/* ROBOT CORE ENHANCEMENT */
+
+.robot-orb {
+    box-shadow:
+        0 0 15px var(--pink),
+        0 0 35px rgba(255, 20, 147, 0.35),
+        inset 0 0 25px rgba(255, 20, 147, 0.25);
+}
+
+.eye {
+    box-shadow:
+        0 0 8px var(--green),
+        0 0 18px rgba(57, 255, 20, 0.5);
+}
+
+
+/* STAT CARD ENHANCEMENT */
+
+.stat-card {
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pink),
+        transparent
+    );
+
+    transition: left 0.5s ease;
+}
+
+.stat-card:hover::after {
+    left: 100%;
+}
+
+
+/* CHAT ENHANCEMENT */
+
+.chat-panel {
+    overflow: hidden;
+}
+
+.chat-messages {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink-dark) #080808;
+}
+
+.user-message {
+    box-shadow: 0 0 12px rgba(255, 20, 147, 0.08);
+}
+
+.bot-message {
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.05);
+}
+
+.chat-form input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+}
+
+
+/* CALCULATOR ENHANCEMENT */
+
+.calculator-display {
+    border-color: rgba(57, 255, 20, 0.5);
+
+    box-shadow:
+        inset 0 0 20px rgba(57, 255, 20, 0.035),
+        0 0 12px rgba(57, 255, 20, 0.06);
+}
+
+.calculator-display input {
+    font-weight: 700;
+}
+
+.calculator-panel .calc-btn {
+    min-height: 42px;
+
+    border-radius: 7px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.calculator-panel .calc-btn:hover {
+    border-color: var(--pink);
+
+    box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+}
+
+.calculator-panel .calc-btn:active {
+    transform: scale(0.94);
+}
+
+
+/* MEMORY ENHANCEMENT */
+
+.memory-card {
+    transition: all 0.25s ease;
+}
+
+.memory-card:hover {
+    border-left-color: var(--green);
+
+    background: rgba(57, 255, 20, 0.045);
+
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   TABLET REFINEMENT
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .main {
+        padding: 20px;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-visual {
+        min-height: 280px;
+    }
+
+    .assistant-layout,
+    .calculator-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stats {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE REFINEMENT
+========================================================= */
+
+@media (max-width: 760px) {
+
+    /* Mobile sidebar drawer */
+
+    .sidebar {
+        width: min(285px, 85vw);
+        max-width: 85vw;
+
+        transform: translate3d(-110%, 0, 0);
+
+        visibility: hidden;
+
+        transition:
+            transform 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    .sidebar.mobile-open {
+        transform: translate3d(0, 0, 0);
+        visibility: visible;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .mobile-menu-button {
+        display: flex;
+    }
+
+    .main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    /* Sections */
+
+    .page-section {
+        padding: 15px 0;
+        margin-bottom: 15px;
+    }
+
+    .section-heading {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    /* Hero */
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 25px 18px;
+    }
+
+    .hero-content,
+    .hero-visual {
+        min-width: 0;
+    }
+
+    .hero-visual {
+        overflow: hidden;
+    }
+
+    /* Cards */
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel {
+        width: 100%;
+    }
+
+    /* Chat */
+
+    .assistant-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chat-panel {
+        min-height: 420px;
+    }
+
+    .chat-messages {
+        min-height: 230px;
+    }
+
+    /* Calculator */
+
+    .calculator-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .calculator-panel .calc-btn {
+        min-height: 44px;
+    }
+
+    /* Footer */
+
+    .main-footer {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .main {
+        padding: 72px 10px 15px;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 22px 15px;
+        border-radius: 14px;
+    }
+
+    .hero h2 {
+        font-size: clamp(23px, 7vw, 29px);
+        letter-spacing: 1px;
+    }
+
+    .core-container {
+        transform: scale(0.78);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-number {
+        font-size: 17px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .calculator-panel .calc-btn {
+        min-height: 46px;
+        font-size: 14px;
+    }
+
+    .calculator-display input {
+        font-size: 25px;
+    }
+
+    .chat-form {
+        gap: 8px;
+    }
+}
+
+
+/* =========================================================
+   EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 350px) {
+
+    .main {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .calculator-panel .calc-btn {
+        min-height: 43px;
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================================
+   FINAL SAFETY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
