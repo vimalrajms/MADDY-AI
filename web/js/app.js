@@ -1,5 +1,19 @@
-const API_URL = "http://127.0.0.1:8000";
+const LOCAL_API_URL = "http://127.0.0.1:8000";
+const ONLINE_API_URL = "https://maddy-ai-backend.onrender.com";
+
+const hostname = window.location.hostname;
+
+const API_URL = (
+    hostname === "localhost" ||
+    hostname === "127.0.0.1"
+)
+    ? LOCAL_API_URL
+    : ONLINE_API_URL;
+
 const SESSION_ID = "local-user";
+
+console.log("MADDY API:", API_URL);
+
 
 const statusElement = document.getElementById("system-status");
 const backendElement = document.getElementById("backend-status");
