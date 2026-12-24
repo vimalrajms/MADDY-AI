@@ -92,11 +92,15 @@
     </div>
 
 </aside>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
 
 
 <!-- MAIN CONTENT -->
 
 <main class="main">
+    <button type="button" id="sidebar-toggle" class="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false">
+    ☰
+</button>
 
     <!-- TOPBAR -->
 
@@ -862,6 +866,45 @@
 
 <!-- MAIN APPLICATION -->
 <script src="js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const toggle = document.getElementById("sidebar-toggle");
+    const sidebar = document.querySelector(".sidebar");
+    const overlay = document.getElementById("sidebar-overlay");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    function closeSidebar() {
+        sidebar.classList.remove("mobile-open");
+        overlay.classList.remove("active");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "☰";
+    }
+
+    toggle.addEventListener("click", () => {
+
+        const isOpen = sidebar.classList.toggle("mobile-open");
+
+        overlay.classList.toggle("active", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+    overlay.addEventListener("click", closeSidebar);
+
+    navLinks.forEach(link => {
+        link.addEventListener("click", closeSidebar);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeSidebar();
+        }
+    });
+
+});
+</script>
 
 </body>
 </html>

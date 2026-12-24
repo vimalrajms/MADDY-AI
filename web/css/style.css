@@ -2381,3 +2381,127 @@ button {
     }
 
 }
+
+/* MOBILE SIDEBAR MENU */
+
+.mobile-menu-button {
+    display: none;
+    background: transparent;
+    color: #ff4fd8;
+    border: 1px solid rgba(255, 79, 216, 0.5);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 760px) {
+
+    .mobile-menu-button {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: 270px !important;
+        height: 100vh !important;
+        z-index: 1001;
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+    }
+
+    .main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    .topbar {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .topbar-right {
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .page-section {
+        padding: 15px !important;
+        min-width: 0;
+    }
+
+    .hero {
+        grid-template-columns: 1fr !important;
+    }
+
+    .hero-visual {
+        min-width: 0;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .content-grid,
+    .assistant-layout,
+    .calculator-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .calculator-buttons {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .main-footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .stats {
+        grid-template-columns: 1fr !important;
+    }
+
+    .topbar-title {
+        font-size: 12px;
+    }
+
+    .topbar-right {
+        font-size: 10px;
+    }
+
+    .calculator-buttons {
+        gap: 5px;
+    }
+
+    .calc-btn {
+        min-width: 0;
+        padding: 10px 2px;
+        font-size: 13px;
+    }
+}

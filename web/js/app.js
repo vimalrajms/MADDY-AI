@@ -3,10 +3,12 @@ const ONLINE_API_URL = "https://maddy-ai-backend.onrender.com";
 
 const hostname = window.location.hostname;
 
-const API_URL = (
+const IS_LOCAL =
     hostname === "localhost" ||
-    hostname === "127.0.0.1"
-)
+    hostname === "127.0.0.1";
+
+// Local first; Render is the fallback.
+let API_URL = IS_LOCAL
     ? LOCAL_API_URL
     : ONLINE_API_URL;
 
@@ -82,38 +84,65 @@ function showInitialMessage() {
 
 // BACKEND HEALTH CHECK
 async function checkBackend() {
-    try {
-        const data = await apiRequest("/api/health");
 
-        backendOnline =
-            data.status === "online" ||
-            data.backend === "running";
+    const urls = IS_LOCAL
+        ? [LOCAL_API_URL, ONLINE_API_URL]
+        : [ONLINE_API_URL];
 
-        if (!backendOnline) {
-            throw new Error("Backend is not online");
+    for (const url of urls) {
+
+        try {
+
+            const response = await fetch(url + "/api/health", {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const data = await response.json();
+
+            const isHealthy =
+                data.status === "online" ||
+                data.backend === "running";
+
+            if (!isHealthy) {
+                throw new Error("Unexpected health response");
+            }
+
+            API_URL = url;
+            backendOnline = true;
+
+            statusElement.textContent = "BACKEND ONLINE";
+            backendElement.textContent = "ONLINE";
+            chatStatus.textContent = "MADDY backend connected.";
+
+            badgeElement.classList.remove("offline");
+
+            console.log("Connected to:", API_URL);
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Connection failed:", url, error);
+
         }
-
-        statusElement.textContent = "BACKEND ONLINE";
-        backendElement.textContent = "Online";
-        chatStatus.textContent = "MADDY backend connected.";
-
-        badgeElement.classList.remove("offline");
-
-        return true;
-
-    } catch (error) {
-        backendOnline = false;
-
-        statusElement.textContent = "BACKEND OFFLINE";
-        backendElement.textContent = "Offline";
-        chatStatus.textContent = "Backend connection failed.";
-
-        badgeElement.classList.add("offline");
-
-        console.error("Backend connection:", error);
-
-        return false;
     }
+
+    backendOnline = false;
+
+    statusElement.textContent = "BACKEND OFFLINE";
+    backendElement.textContent = "OFFLINE";
+    chatStatus.textContent = "Backend connection failed.";
+
+    badgeElement.classList.add("offline");
+
+    return false;
 }
 
 // LOAD CHAT HISTORY
