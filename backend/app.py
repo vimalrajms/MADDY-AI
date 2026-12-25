@@ -1,6 +1,10 @@
 from pathlib import Path
 from datetime import datetime, timezone
 from fastapi.middleware.cors import CORSMiddleware
+from api.voice import router as voice_router
+from api.devices import devices_router
+from api.control import control_router
+
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -54,6 +58,13 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+# MADDY VOICE API
+# MADDY VOICE API
+app.include_router(voice_router)
+
+# MADDY ROBOT API
+app.include_router(devices_router)
+app.include_router(control_router)
 
 # SINGLE-USER LOCAL PROTOTYPE SESSION
 SESSION_ID = "local-user"
