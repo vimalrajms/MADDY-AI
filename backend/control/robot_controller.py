@@ -9,6 +9,7 @@ async def get_robot_status():
 
 
 async def send_robot_command(command: str):
+
     allowed_commands = [
         "SMILE",
         "NORMAL",
@@ -22,9 +23,16 @@ async def send_robot_command(command: str):
         "WINK",
         "SCAN",
         "SURPRISED",
-        "HAPPY",
         "LOVE",
-        "ANGRY"
+        "SHY",
+        "BLUSH",
+        "EXCITED",
+        "LAUGH",
+        "CONFUSED",
+        "CURIOUS",
+        "PROUD",
+        "LISTENING",
+        "ALERT"
     ]
 
     command = command.strip().upper()

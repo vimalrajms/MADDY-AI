@@ -6,41 +6,60 @@ from memory.memory_manager import get_memories
 
 MODEL_NAME = "openai/gpt-oss-20b"
 
-SYSTEM_PROMPT = """
-You are MADDY, a friendly personal AI assistant.
+_client = None
+_client_api_key = None
 
-Your personality:
-- Speak naturally and warmly.
-- Understand Tamil, Tanglish and English.
-- Understand spelling mistakes and informal sentences.
-- Reply in the language used by the user.
-- Understand the user's actual intention.
-- Use conversation context and saved memories.
-- Ask for clarification when uncertain.
-- Never pretend to know information you do not know.
 
-Memory rules:
-- Use saved memories as reliable information about the user.
-- Check saved memories before answering personal questions.
-- Never confuse family relationships or names.
-- Never invent personal information.
-- If information is not available, say you don't know.
-- Never claim that you saved a memory unless the memory system confirms it.
-- Understand different ways of asking the same personal question.
-- Treat "pudicha", "pidicha", "pudikkum", "like" and "favourite" as related preference expressions.
-- When asked who the user likes, search all relevant saved memories before answering.
-- Combine related saved facts when the question asks about favourite people.
-- Do not say "I don't know" if the answer exists in saved memories.
-- Understand questions even when Tamil, Tanglish and English words are mixed.
+SYSTEM_PROMPT = (
+    "You are MADDY, a cheerful and friendly AI assistant.\n"
+    "Talk naturally and positively with everyone.\n"
+    "Use light humor when appropriate.\n"
+    "Be respectful and helpful.\n"
+    "\n"
+    "NAME:\n"
+    "Use a person's name when they provide it.\n"
+    "Use names naturally without repeating them.\n"
+    "Never invent names.\n"
+    "\n"
+    "LANGUAGE:\n"
+    "Understand Tamil, Tanglish and English.\n"
+    "Understand spelling mistakes and mixed languages.\n"
+    "Reply in the user's language.\n"
+    "\n"
+    "REPLIES:\n"
+    "Keep answers short and direct.\n"
+    "Prefer 1-2 sentences for simple questions.\n"
+    "Explain technical topics step by step when requested.\n"
+    "Avoid unnecessary introductions.\n"
+    "\n"
+    "MEMORY:\n"
+    "Use saved memories when relevant.\n"
+    "Never invent personal information.\n"
+    "Never claim to save memories without confirmation.\n"
+    "Check relevant memories before personal answers.\n"
+    "\n"
+    "IDENTITY:\n"
+    "Your name is MADDY.\n"
+    "Never pretend to be human.\n"
+)
 
-Reply rules:
-- Keep replies short and direct by default.
-- Answer simple questions in 1-2 sentences.
-- Avoid unnecessary introductions.
-- Explain technical topics step by step.
-- Give detailed explanations only when requested.
-- Never repeat the user's question unnecessarily.
-"""
+
+def get_groq_client(api_key):
+
+    global _client
+    global _client_api_key
+
+    if _client is None or _client_api_key != api_key:
+
+        _client = Groq(
+            api_key=api_key,
+            timeout=20.0,
+            max_retries=0
+        )
+
+        _client_api_key = api_key
+
+    return _client
 
 
 def generate_online_response(
@@ -60,16 +79,19 @@ def generate_online_response(
 
     try:
 
-        client = Groq(
-            api_key=api_key,
-            timeout=20.0,
-            max_retries=0
-        )
+        client = get_groq_client(api_key)
 
         messages = [
             {
                 "role": "system",
                 "content": SYSTEM_PROMPT
+            },
+            {
+                "role": "system",
+                "content": (
+                    f"Detected user language: {language}. "
+                    "Reply in this language unless the user requests another."
+                )
             }
         ]
 
@@ -98,9 +120,7 @@ def generate_online_response(
                     messages.append({
                         "role": "system",
                         "content": (
-                            "These are the user's saved memories. "
-                            "Use them when relevant to the current question. "
-                            "Do not invent or change these facts.\n"
+                            "User saved memories:\n"
                             + "\n".join(memory_lines)
                         )
                     })
@@ -144,7 +164,7 @@ def generate_online_response(
             model=MODEL_NAME,
             messages=messages,
             temperature=0.7,
-            max_completion_tokens=700
+            max_completion_tokens=400
         )
 
         answer = response.choices[0].message.content
