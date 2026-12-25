@@ -21,7 +21,10 @@ async def send_robot_command(command: str):
         "THINKING",
         "WINK",
         "SCAN",
-        "SURPRISED"
+        "SURPRISED",
+        "HAPPY",
+        "LOVE",
+        "ANGRY"
     ]
 
     command = command.strip().upper()
