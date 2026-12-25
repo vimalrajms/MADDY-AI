@@ -1,29 +1,42 @@
 import os
 from faster_whisper import WhisperModel
 
-MODEL_SIZE = os.getenv("MADDY_WHISPER_MODEL", "small")
+MODEL_SIZE = os.getenv("MADDY_WHISPER_MODEL", "tiny")
 DEVICE = os.getenv("MADDY_WHISPER_DEVICE", "cpu")
 COMPUTE_TYPE = os.getenv("MADDY_WHISPER_COMPUTE", "int8")
 
-print("MADDY: Loading speech recognition model...")
+model = None
 
-model = WhisperModel(
-    MODEL_SIZE,
-    device=DEVICE,
-    compute_type=COMPUTE_TYPE
-)
 
-print("MADDY: Speech recognition ready.")
+def get_model():
+    global model
+
+    if model is None:
+        print("MADDY: Loading speech recognition model...")
+
+        model = WhisperModel(
+            MODEL_SIZE,
+            device=DEVICE,
+            compute_type=COMPUTE_TYPE,
+            cpu_threads=2,
+            num_workers=1
+        )
+
+        print("MADDY: Speech recognition ready.")
+
+    return model
 
 
 def transcribe_audio(audio_path, language=None):
     if not os.path.isfile(audio_path):
         raise FileNotFoundError("Audio file not found.")
 
-    segments, info = model.transcribe(
+    speech_model = get_model()
+
+    segments, info = speech_model.transcribe(
         audio_path,
         language=language,
-        beam_size=5,
+        beam_size=1,
         vad_filter=True
     )
 
